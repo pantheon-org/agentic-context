@@ -25,6 +25,7 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done · `[-]` skipped (see R
 - [x] safishamsi/graphify — Python CLI + MCP skill; multi-modal knowledge graph (code/PDFs/images/video); Tree-sitter AST + Leiden clustering; reports 71.5× token reduction; 3.7k stars
 - [x] sdl-mcp (GlitterKill/sdl-mcp) — TypeScript MCP server; Symbol Cards + Iris Gate Ladder escalation + SCIP integration; 38 tool surfaces; 81% `tools/list` reduction (gateway mode, as reported); source-available; 125 stars
 - [x] osgrep (Ryandonofrio3/osgrep) — npm CLI + Claude Code plugin; LanceDB vector store, tree-sitter AST chunking, Granite 30M dense + mxbai ColBERT 17M reranking, dual FTS+vector hybrid search; 20% cost / 30% speedup (as reported, 10-query CSV); MCP server is a stub; 1,128 stars; Apache-2.0
+- [ ] https://github.com/gustavomhss/HuGR-Lean — Native command-output noise reduction with retrievable originals; reproducible GH-log benchmark (including a failed acquisition, distinct RTK file mode, and byte/token-proxy recovery sensitivity): https://github.com/gustavomhss/HuGR-Lean/tree/b2e1b3e1a60579df9ef14bb110d871dfff858d72/docs/benchmark/gh-native-external-20261229
 
 ## Papers
 
