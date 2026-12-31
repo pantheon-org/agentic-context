@@ -13,3 +13,6 @@ venv/
 # Editor
 .idea/
 *.swp
+
+# pantheon-scaffold
+.pkl-gen/cache/

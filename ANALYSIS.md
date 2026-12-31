@@ -1,3 +1,8 @@
+---
+title: "Context Management — Cross-Tool Synthesis"
+tableOfContents: false
+---
+
 # Context Management — Cross-Tool Synthesis
 
 Research synthesis across all analyzed tools and papers. Updated as individual `ANALYSIS-*.md` files are added and promoted.

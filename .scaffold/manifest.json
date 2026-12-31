@@ -1,0 +1,101 @@
+{
+  "manifestVersion": 1,
+  "packageVersion": "0.13.6",
+  "files": {
+    ".github/scripts/changed-paths.sh": {
+      "class": "owned",
+      "hash": "197be452a42ff50b70b146d0bdeca26287874e5c059b7f7e35d469d0db695e09",
+      "builtins": [
+        "audit-skill",
+        "release",
+        "scaffold-check"
+      ]
+    },
+    ".github/scripts/scaffold-check-comment.sh": {
+      "class": "owned",
+      "hash": "2fe9e7b01ec14318225436d98601100ede838d0477118d38bacdd16f03e5fad4",
+      "builtins": [
+        "scaffold-check"
+      ]
+    },
+    ".github/workflows/ci-testing.yml": {
+      "class": "owned",
+      "hash": "0e161300f98c2197893f4a3432e0e35ae664bee357cf287d5e97aba781b50317",
+      "builtins": [
+        "scaffold-check"
+      ]
+    },
+    ".github/workflows/repo-pages.yml": {
+      "class": "owned",
+      "hash": "5dd4d448cf98d273d8cde53d84ac168a8604c78a81488b1c7615979433f052c3",
+      "builtins": [
+        "pages"
+      ]
+    },
+    ".mise.toml": {
+      "class": "owned",
+      "hash": "e2d43fbd4b81fa2d44ab1ece47b1e284b9486597d077133edf9fba2f2352a1f1",
+      "builtins": [
+        "mise"
+      ]
+    },
+    "mise.lock": {
+      "class": "external",
+      "builtins": [
+        "mise"
+      ]
+    },
+    "mise.toml": {
+      "class": "seed",
+      "hash": "6f5850c587bca5a287110f6a92a3a4e1c28974ed0d9d9e2c2f389f342d7bab1c",
+      "builtins": [
+        "mise"
+      ]
+    },
+    "site/.gitignore": {
+      "class": "owned",
+      "hash": "142cf1c6bbe30cfc75f70761b2eee98670cb085f9f2dc514091b320f2c014ab5",
+      "builtins": [
+        "astro-site"
+      ]
+    },
+    "site/astro.config.mjs": {
+      "class": "owned",
+      "hash": "72fd4abdef980a2cad2863ded9477a4d2780650053c87c1cdf4b5bb4fdc1fde4",
+      "builtins": [
+        "astro-site"
+      ]
+    },
+    "site/package-lock.json": {
+      "class": "owned",
+      "hash": "db5eeebb4e63ecb1bf40cdf329faa70cdc756c02abf6fd81ab08c2856227b58e",
+      "builtins": [
+        "astro-site"
+      ]
+    },
+    "site/package.json": {
+      "class": "owned",
+      "hash": "e9a9c3a459e3751d0b8366cd1a55e3468ed534b4f6998f72b0fc87922b16774f",
+      "builtins": [
+        "astro-site"
+      ]
+    },
+    "site/site.json": {
+      "class": "owned",
+      "hash": "e627eab5be4be1fdc1fe5cf52c30a7e6cfce4e7a588e27bd78f93c1147a09e6a",
+      "builtins": [
+        "astro-site"
+      ]
+    },
+    "site/src/content.config.mjs": {
+      "class": "owned",
+      "hash": "03c7b179fd56a1fbee058034ead1d8293564a9ab474427dba383b55dea648293",
+      "builtins": [
+        "astro-site"
+      ]
+    }
+  },
+  "presets": {
+    "presets/site.pkl": "67bab55a2f697c5fb7a6761f94722c188ffffe96519e89bc9ffb8c39034e5059"
+  }
+}

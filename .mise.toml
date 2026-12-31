@@ -1,4 +1,44 @@
+# The scaffold's tools and mise policy. mise reads this file together with mise.toml, and a tool or
+# setting listed in both takes its value here. The runner owns this file: put your own tools and
+# tasks in mise.toml.
+
 [tools]
-lefthook = "2.1.4"
-"github:swanysimon/mdlint" = "0.3.15"
-"npm:mcpx-cli" = "latest"
+pkl = "latest"
+jq = "latest"
+# The scaffold runner, released together with the package that rendered this file.
+"github:pantheon-org/pantheon-scaffold" = "0.13.6"
+
+[settings]
+# Refuse tool releases younger than a week when resolving versions.
+minimum_release_age = "7d"
+# Record every tool in mise.lock with its checksum, and refuse a tool whose provenance
+# attestation does not verify. Limited to the platforms the runner is built for: with no
+# list mise locks every platform and names the package zip for the ones with no runner.
+lockfile = true
+locked_verify_provenance = true
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
+[hooks]
+# On entering the project, ensure tools are installed.
+enter = "mise install -q"
+
+[tasks."site:install"]
+# The astro-site builtin: the documentation site in site/ (options.astroSite). The pages workflow runs this task and the next one.
+description = "Install the packages of the documentation site"
+dir = "site"
+tools.node = "24.24.0"
+env.ASTRO_TELEMETRY_DISABLED = "1"
+run = "npm ci --ignore-scripts"
+
+[tasks."site:build"]
+description = "Prepare the pages and build the documentation site in site/dist"
+tools.node = "24.24.0"
+env.ASTRO_TELEMETRY_DISABLED = "1"
+run = ["pantheon-scaffold site prepare", "cd site && node node_modules/.bin/astro build"]
+
+[tasks."site:preview"]
+description = "Serve the documentation site that site:build wrote"
+dir = "site"
+tools.node = "24.24.0"
+env.ASTRO_TELEMETRY_DISABLED = "1"
+run = "node node_modules/.bin/astro preview"

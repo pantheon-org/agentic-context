@@ -1,0 +1,59 @@
+{
+  "title": "Agentic Context Research",
+  "description": "Research survey on context management in agentic LLM systems.",
+  "home": "docs/index.md",
+  "sections": [
+    {
+      "label": "Overview",
+      "pages": [
+        {
+          "path": "ANALYSIS.md",
+          "label": "Synthesis"
+        },
+        {
+          "path": "REVIEWED.md",
+          "label": "Triage Log"
+        }
+      ]
+    },
+    {
+      "label": "Analyses",
+      "pages": [
+        {
+          "path": "analysis/*.md"
+        }
+      ]
+    },
+    {
+      "label": "Benchmarks",
+      "pages": [
+        {
+          "path": "benchmarks/sources/*.md"
+        }
+      ]
+    },
+    {
+      "label": "References",
+      "pages": [
+        {
+          "path": "references/*.md"
+        }
+      ]
+    }
+  ],
+  "starlight": {
+    "social": [
+      {
+        "icon": "github",
+        "label": "GitHub",
+        "href": "https://github.com/pantheon-org/agentic-context"
+      }
+    ],
+    "customCss": [
+      "./src/styles/custom.css"
+    ],
+    "components": {
+      "PageTitle": "./src/components/DocHeader.astro"
+    }
+  }
+}

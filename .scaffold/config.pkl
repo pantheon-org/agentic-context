@@ -1,0 +1,76 @@
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.6/pantheon-scaffold@0.13.6::sha256:b93e2e82baa57744ca1fe8842a4783fb7340c4befe94a16d8709bedc44ec897f#/Config.pkl"
+
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.6/pantheon-scaffold@0.13.6::sha256:b93e2e82baa57744ca1fe8842a4783fb7340c4befe94a16d8709bedc44ec897f#/Builtins.pkl"
+import "presets/site.pkl" as site
+
+options {
+  ecosystem = "typescript"
+  // Each workflow, script and action of the repository's own, with the reason it is not the scaffold's.
+  localFiles {}
+  skills = false
+  binary = false
+  telemetry = false
+  astroSite = new AstroSite {
+    title = "Agentic Context Research"
+    description = "Research survey on context management in agentic LLM systems."
+    home = "docs/index.md"
+    sections {
+      new {
+        label = "Overview"
+        pages {
+          new { path = "ANALYSIS.md"; label = "Synthesis" }
+          new { path = "REVIEWED.md"; label = "Triage Log" }
+        }
+      }
+      new { label = "Analyses"; pages { new { path = "analysis/*.md" } } }
+      new { label = "Benchmarks"; pages { new { path = "benchmarks/sources/*.md" } } }
+      new { label = "References"; pages { new { path = "references/*.md" } } }
+    }
+  }
+  pages = new Pages { deploy = "push" }
+  // The scaffold builds and publishes the site here, and checks its own files. Take a name out of this list to switch that Builtin on.
+  without {
+    "actionlint"
+    "agnix"
+    "aislop"
+    "branch-skew"
+    "checks-summary"
+    "claude-settings"
+    "commit-types"
+    "conventional-commits"
+    "ctxharness"
+    "dependabot"
+    "gitignore"
+    "hk"
+    "inline-scripts"
+    "issue-forms"
+    "no-cache-files"
+    "plumber"
+    "pr-agent"
+    "pr-auto-rebase"
+    "pr-conflict-label"
+    "pull-request-template"
+    "release-automerge"
+    "release-please"
+    "rumdl"
+    "scorecard"
+    "secrets"
+    "security"
+    "sync-labels"
+    "zizmor"
+  }
+}
+
+presets { "presets/site.pkl" }
+
+workflows { ...Builtins.standardWorkflows(options) }
+
+local standard = new Mapping {
+  ...Builtins.standardFiles(options)
+  ...Builtins.baseFiles(options)
+  ...Builtins.toolingFiles(options)
+  ...Builtins.miseFiles(options)
+  ...Builtins.hkFiles(options)
+}
+
+files = site.apply(standard)

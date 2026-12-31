@@ -1,0 +1,41 @@
+// What this repository adds to the scaffold's site: its style sheet, the box of tool details on each analysis page, and the redirects from
+// the addresses the pages had before.
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.6/pantheon-scaffold@0.13.6::sha256:b93e2e82baa57744ca1fe8842a4783fb7340c4befe94a16d8709bedc44ec897f#/GenFiles.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.6/pantheon-scaffold@0.13.6::sha256:b93e2e82baa57744ca1fe8842a4783fb7340c4befe94a16d8709bedc44ec897f#/Presets.pkl"
+
+/// Replaces `old`, and stops the render when a newer package no longer has it, so an addition cannot disappear unnoticed.
+local function swap(text: String, old: String, replacement: String): String =
+  if (text.contains(old)) text.replaceFirst(old, replacement)
+  else throw("presets/site.pkl: the rendered file no longer contains: \(old)")
+
+local const schemaImport = "import { docsSchema } from \"@astrojs/starlight/schema\";"
+local const linksImport = "import links from \"starlight-links-validator\";"
+local const slashSetting = "trailingSlash: \"always\","
+
+local function settings(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  Presets.amendFile(files, "site/site.json", (f) -> (f) {
+    starlight {
+      ["social"] = new Listing {
+        new Dynamic { icon = "github"; label = "GitHub"; href = "https://github.com/pantheon-org/agentic-context" }
+      }
+      ["customCss"] = new Listing { "./src/styles/custom.css" }
+      ["components"] = new Mapping { ["PageTitle"] = "./src/components/DocHeader.astro" }
+    }
+  })
+
+local function pageFields(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  Presets.amendFile(files, "site/src/content.config.mjs", (f) -> (f) {
+    content =
+      let (imported = swap(f.content, schemaImport, schemaImport + "\nimport { pageFields } from \"./page-fields.mjs\";"))
+        swap(imported, "docsSchema()", "docsSchema({ extend: pageFields })")
+  })
+
+local function redirects(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  Presets.amendFile(files, "site/astro.config.mjs", (f) -> (f) {
+    content =
+      let (imported = swap(f.content, linksImport, linksImport + "\nimport { redirects } from \"./redirects.mjs\";"))
+        swap(imported, slashSetting, slashSetting + "\n\tredirects,")
+  })
+
+function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  redirects(pageFields(settings(files)))
