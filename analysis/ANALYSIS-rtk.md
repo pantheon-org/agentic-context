@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: rtk
 
----
-
 ## Summary
 
 rtk is a transparent CLI proxy that intercepts Bash tool calls via a `PreToolUse` hook and rewrites them to `rtk <cmd>` before the command executes. Output is filtered through a two-track pipeline: 69 Rust-implemented rule patterns for first-class commands (git, cargo, test runners, linters) and a TOML-DSL engine covering 58 additional tools — both counts verified from source. The 60-90% token reduction headline is plausible for the specific commands benchmarked but relies on a `ceil(chars / 4)` character-count proxy rather than actual LLM tokenizer counts — the exact formula `(text.len() as f64 / 4.0).ceil() as usize` is in `src/core/tracking.rs::estimate_tokens()`. The benchmark harness (`scripts/benchmark.sh`) is real, runnable, and ships with the repo — savings figures are measured against live command output, not curated fixtures. The architecture is genuinely different from injection-side context managers: rtk operates on output before it enters the context window, adds no LLM round-trips, and the hook intercept is transparent to both the agent and the user.

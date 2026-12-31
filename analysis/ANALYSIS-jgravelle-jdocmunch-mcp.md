@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: jdocmunch-mcp
 
----
-
 ## Source review
 
 Source vendored at `tools/jgravelle-jdocmunch-mcp/`. All claims below marked `(verified)` were

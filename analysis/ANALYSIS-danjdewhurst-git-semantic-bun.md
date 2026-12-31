@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: git-semantic-bun
 
----
-
 ## Summary
 
 git-semantic-bun is a Bun/TypeScript CLI (v0.5.0) that builds a local vector index over a git repository's commit messages and enables natural-language semantic search over that history. It fills a real gap — `git log --grep` is exact-match only; this tool enables intent-based queries ("when did we fix the login race condition?") without requiring exact keyword matches. However, it is peripheral to this research repo's core mandate (context management and token reduction), has no MCP server, requires subprocess integration to use from an agent, and is very early-stage (3 GitHub stars, no stable release). The daemon mode (`gsb serve`) is the strongest architectural feature: it amortises embedding model load time across repeated queries, which is necessary for programmatic agent use.

@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: Serena
 
----
-
 ## Summary
 
 Serena is a Python MCP server that brokers all code-intelligence queries through language servers (LSP), exposing IDE-grade capabilities — symbol lookup, cross-reference navigation, semantic editing, rename refactoring, and persistent session memory — as MCP tools. The LSP-backed symbol abstraction is verified correct from source: agents operate on named symbol paths (e.g. `MyClass/my_method`) rather than line numbers, which makes edits robust to line-shift and reduces the token cost of structural queries. The memory system is a simple markdown-on-disk store with project and global scopes, not a vector database. No token-reduction benchmark harness exists; the "faster, more efficiently" claims in the README are qualitative. Source review confirms 44 concrete tool classes across 8 modules (34 default-enabled, 10 optional; 10 of the optional ones are JetBrains-only), 55 language-server modules in SolidLSP, a full web dashboard, a hooks subsystem for Claude Code / Cursor session lifecycle, and an Agno AI framework integration. The vendored submodule is at v1.1.1 (triage was done against v1.0.0; the version boundary matters because 1.1.0 added session hooks and usage telemetry). At v1.1.1 with 22 k+ stars and a rich test suite, this is the most mature open-source MCP toolkit in the survey for language-aware code operations.

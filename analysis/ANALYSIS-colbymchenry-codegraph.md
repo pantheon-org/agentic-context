@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: CodeGraph
 
----
-
 ## Summary
 
 CodeGraph is a Node.js MCP server that pre-indexes a codebase into a Tree-sitter AST-backed SQLite knowledge graph. It exposes **8 MCP tools** (not 1 as previously stated) including `codegraph_explore` for deep exploration, `codegraph_context` as the primary lightweight tool, plus `codegraph_search`, `codegraph_callers`, `codegraph_callees`, `codegraph_impact`, `codegraph_node`, `codegraph_status`, and `codegraph_files`. The original triage claim of "a single MCP tool" is incorrect — source review contradicts this.

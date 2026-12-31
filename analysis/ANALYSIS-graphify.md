@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: graphify
 
----
-
 ## Summary
 
 Graphify is a multi-modal knowledge graph builder for AI coding assistants. The core mechanism is a long markdown skill file (`skill.md`) that Claude reads and executes step-by-step — the LLM orchestrates the pipeline by issuing Python subprocess calls against a set of utility modules (`build.py`, `cluster.py`, `analyze.py`, etc.). This is a prompt-orchestrated architecture, not a conventional server. The Python code is real and well-structured, but the LLM is the runtime, not a caller of it.

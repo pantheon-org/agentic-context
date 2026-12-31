@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: qmd
 
----
-
 ## Summary
 
 qmd is an on-device hybrid search engine for local markdown (and code) files, exposing BM25, dense vector, and HyDE retrieval via a single MCP server. All inference — embeddings (~300 MB), reranking (~640 MB), and query expansion (~1.1 GB) — runs locally using `node-llama-cpp` with GGUF models. No self-reported latency or recall figures are published; the repository ships a full benchmark harness (`qmd bench`) and a vitest-based eval suite with explicit hit-rate thresholds (verified from source). The architectural claim is that RRF fusion over typed sub-queries, combined with chunk-level (not document-level) LLM reranking, avoids the token-count trap that makes full-body reranking impractical.

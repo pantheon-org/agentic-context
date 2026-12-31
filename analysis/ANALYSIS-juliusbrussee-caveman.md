@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: juliusbrussee-caveman
 
----
-
 ## Summary
 
 Caveman is a Claude Code skill (and multi-agent plugin) that forces the model to respond in

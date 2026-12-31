@@ -19,8 +19,6 @@ source_reviewed: true
 
 # ANALYSIS: n2-arachne
 
----
-
 ## Summary
 
 n2-arachne is a local MCP server that assembles a token-budgeted code context payload for LLMs by stacking four layers in priority order: project file tree, actively edited file, transitive dependency chain, and BM25+vector hybrid search results. All state is stored in a local SQLite database; embeddings are computed by a locally running Ollama instance. The v4.0 ("Titanium Edition") release rewrote hot paths in Rust (via napi-rs) and uses the sqlite-vec C++ SIMD extension for vector KNN. The single-benchmark compression claim (333x on the author's own N2 Browser project) is plausible from first principles but unverified independently. No dedicated benchmark harness exists in the vendored source tree; both the CHANGELOG reference to `test/test-benchmark.js` and the README references to `test/bench-hybrid-engine.js` / `test/bench-10mb.js` point to files absent from the repository.

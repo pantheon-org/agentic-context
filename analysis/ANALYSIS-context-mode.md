@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: context-mode
 
----
-
 ## Summary
 
 context-mode is a two-mechanism MCP server for Claude Code (and 11 other platforms) that prevents raw tool output from entering the context window. The headline "98% token reduction" is real but applies specifically to the `ctx_execute_file` path (summarization mode). The `ctx_index`/`ctx_search` path achieves 44–93% savings — intentionally lower, because it returns exact content verbatim. Both mechanisms are architecturally sound and verified from source. The benchmark harness exists and is runnable (`npx tsx tests/benchmark.ts`), though reproduction requires dev dependencies.

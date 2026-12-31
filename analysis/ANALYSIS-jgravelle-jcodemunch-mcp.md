@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: jcodemunch-mcp
 
----
-
 ## Summary
 
 jcodemunch-mcp is a local-first MCP server that indexes a codebase once with tree-sitter AST parsing and serves symbol-level retrieval to AI agents, avoiding whole-file reads. The published benchmark numbers have been updated by the author since the original triage: the current canonical figure is 99.6% aggregate reduction (not 95%) across 15 task-runs on 3 repos, with larger repo snapshots than originally reported (expressjs/express: 165 files, fastapi/fastapi: 951 files, gin-gonic/gin: 98 files). This figure is verified from `benchmarks/results.md` in the vendored source. The benchmark methodology is verified from `benchmarks/harness/run_benchmark.py` and `benchmarks/METHODOLOGY.md`: baseline = all source files concatenated (a lower bound), jcodemunch workflow = `search_symbols` (top 5) + `get_symbol_source` × 3 per query, tokenised with `tiktoken cl100k_base`. All numbers are still author-produced; no independent third-party reproduction exists.
