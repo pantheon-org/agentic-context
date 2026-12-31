@@ -9,7 +9,7 @@ on:
       - 'references/**'
       - 'ANALYSIS.md'
       - 'REVIEWED.md'
-      - 'site/**'
+      - 'site-old/**'
   workflow_dispatch:
 
 permissions:
@@ -33,20 +33,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: site-old/package-lock.json
 
       - name: Install dependencies
-        working-directory: site
+        working-directory: site-old
         run: npm ci
 
       - name: Build site
-        working-directory: site
+        working-directory: site-old
         run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: site-old/dist
 
   deploy:
     needs: build
