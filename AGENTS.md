@@ -209,12 +209,13 @@ Keep entries to one or two sentences — the goal is a quick decision signal, no
 
 ## Updating the GitHub Pages site
 
-The site is an Astro/Starlight build in `site/`. Generated content is gitignored — deployment is fully automatic.
+[pantheon-scaffold](https://github.com/pantheon-org/pantheon-scaffold) builds the site with Astro and Starlight from the Markdown in this repository. Its options are in `.scaffold/config.pkl`. Pushing a source file to `main` is all that is required: CI builds and publishes the site.
 
 ### How it works
 
 ```text
 source files (repo root)
+  docs/index.md                   ← the landing page
   analysis/ANALYSIS-*.md
   benchmarks/sources/*-repro.md
   references/*.md
@@ -222,7 +223,7 @@ source files (repo root)
   REVIEWED.md
         │
         ▼
-  site/scripts/copy-content.mjs   ← runs at build time; rewrites links, strips slug field
+  pantheon-scaffold site prepare  ← runs at build time; rewrites links, sets the menu
         │
         ▼
   site/src/content/docs/          ← gitignored; never commit manually
@@ -231,34 +232,43 @@ source files (repo root)
   site/dist/                      ← built output, deployed to GitHub Pages
 ```
 
+A page's address is its file path in lower case, without `.md`. `ANALYSIS.md` is at `/analysis/` and `REVIEWED.md` at `/reviewed/`. The `slug` in the front matter is ignored.
+
+### What to edit, and what not
+
+The scaffold owns `.mise.toml`, `.github/workflows/ci-testing.yml`, `.github/workflows/repo-pages.yml`, the two scripts in `.github/scripts/` and most files in `site/`. Do not edit them: the `Scaffold check` job fails. Change `.scaffold/config.pkl` or `.scaffold/presets/site.pkl`, then run `mise x -- pantheon-scaffold render`.
+
+These files are this repository's own:
+
+| File | Purpose |
+|---|---|
+| `mise.toml` | This repository's own tools. Run `mise lock` after changing it |
+| `site/src/components/` | The box of tool details at the top of each analysis page |
+| `site/src/page-fields.mjs` | The front matter fields the box shows |
+| `site/src/styles/custom.css` | The style sheet |
+| `site/redirects.mjs` | Redirects from the addresses the pages had before the scaffold. A new page needs no entry |
+
 ### When the site updates
 
-The `.github/workflows/deploy-site.yml` workflow triggers on every push to `main` that touches:
-
-```text
-analysis/**  ·  benchmarks/**  ·  references/**
-ANALYSIS.md  ·  REVIEWED.md   ·  site/**
-```
-
-Pushing source file changes to `main` is all that is required — CI handles the copy and build.
+The `.github/workflows/repo-pages.yml` workflow builds the site on every pull request, and publishes it on every push to `main`.
 
 ### Verifying locally before pushing
 
 ```bash
-cd site
-npm run build        # runs copy-content.mjs then astro build
-# open site/dist/   # or: npm run preview
+mise run site:install   # once, and after an upgrade of the scaffold
+mise run site:build     # prepares the pages, then builds them
+mise run site:preview   # serves the last build
 ```
 
-A clean build with the expected page count confirms the content is valid. New tool entries should produce three pages: `/analysis/<slug>/`, `/benchmarks/<slug>/`, `/references/<slug>/`.
+A build that ends with `All internal links are valid` confirms the content. New tool entries should produce three pages: `/analysis/analysis-<slug>/`, `/benchmarks/sources/<slug>-repro/`, `/references/<slug>/`.
 
 ### Checklist for a new tool entry
 
 Every new tool triage + analysis should produce these source files before pushing:
 
 - [ ] `references/<slug>.md` → becomes `/references/<slug>/`
-- [ ] `analysis/ANALYSIS-<slug>.md` → becomes `/analysis/<slug>/`
-- [ ] `benchmarks/sources/<slug>-repro.md` → becomes `/benchmarks/<slug>/`
+- [ ] `analysis/ANALYSIS-<slug>.md` → becomes `/analysis/analysis-<slug>/`
+- [ ] `benchmarks/sources/<slug>-repro.md` → becomes `/benchmarks/sources/<slug>-repro/`
 - [ ] Row in `ANALYSIS.md` matrix and reading order
 - [ ] Row in `REVIEWED.md` summary table
 
@@ -275,8 +285,6 @@ After any session that adds or modifies tools, papers, or analyses, verify that 
 | `REVIEWED.md` | Every triaged/analysed tool has a row with correct status (`pending` / `analysis`) |
 | `references/REFERENCE_INDEX.md` | New reference has a row under the correct category table |
 | `PUNCHLIST.md` | Statuses reflect actual work done in the session |
-
-The landing page (`site/src/content/docs/index.md`) counts are updated automatically by `site/scripts/copy-content.mjs` at build time — do not edit them manually.
 
 ---
 

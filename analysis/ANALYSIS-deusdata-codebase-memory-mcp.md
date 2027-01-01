@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: codebase-memory-mcp
 
----
-
 ## Summary
 
 codebase-memory-mcp is a single static C binary that indexes a codebase into a SQLite knowledge graph via tree-sitter AST parsing and answers structural questions (call paths, impact radii, architecture overview) without reading source files into context. The 99.2% token reduction claim is directionally correct but the comparison baseline is naive file-by-file grep — not optimized RAG. Live queries on the tool's own 24,138-node graph returned compact, accurate results within a few hundred tokens each. The architecture is sound and the structural query tools (especially `trace_call_path` and `detect_changes`) offer capabilities that embedding-based retrieval cannot replicate.

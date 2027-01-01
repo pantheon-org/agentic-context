@@ -1,14 +1,10 @@
 {
-  "name": "agentic-context-site",
+  "name": "docs-site",
+  "private": true,
   "type": "module",
-  "version": "0.1.0",
-  "scripts": {
-    "dev": "node scripts/copy-content.mjs && astro dev",
-    "build": "node scripts/copy-content.mjs && astro build",
-    "preview": "astro preview"
-  },
   "dependencies": {
-    "@astrojs/starlight": "^0.38.0",
-    "astro": "^6.0.0"
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13",
+    "starlight-links-validator": "0.27.1"
   }
 }

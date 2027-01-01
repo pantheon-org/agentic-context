@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: code-review-graph
 
----
-
 ## Summary
 
 code-review-graph is a Python MCP server that indexes a codebase via Tree-sitter into a local SQLite knowledge graph and exposes **24 MCP tools** (not 22 as triage reported — see Source review below) plus 5 prompt templates for code review, blast-radius analysis, community detection (Leiden), wiki generation, and multi-repo search. The 8.2× average token reduction claim (range 0.7×–16.4×) is self-reported from an internal eval runner; the harness exists in source and is reproducible but has not been executed in this session. The feature surface — particularly blast-radius analysis, community detection, cross-repo registry, and D3.js visualisation — is the broadest of any Python MCP tool in this survey, but several capabilities (embeddings, community detection, wiki) require optional dependencies that are disabled by default.

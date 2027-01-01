@@ -39,7 +39,9 @@ Context management intersects both: retrieval feeds the context window; a poison
 | `benchmarks/` | Benchmark reproduction guides and audit notes |
 | `datasets/` | Paper matrices (CSV/XLSX) |
 | `scripts/` | Automation: PDF extraction, sync, BibTeX gen |
-| `site/` | Astro 6 + Starlight static site (publishes to GitHub Pages) |
+| `docs/index.md` | Landing page of the published site |
+| `site/` | Astro + Starlight static site, built by pantheon-scaffold (publishes to GitHub Pages) |
+| `.scaffold/` | Options of pantheon-scaffold, which renders the site setup and its workflows |
 
 ## Tools under investigation
 

@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: socraticode
 
----
-
 ## Summary
 
 SocratiCode is a TypeScript MCP server that wraps Qdrant's native hybrid query API (dense vector + BM25 sparse vector, fused with RRF) behind an auto-managed Docker deployment and an AST-aware chunking pipeline powered by `ast-grep`. The hybrid search mechanism is verified from source: `qdrant.ts` issues a single `query()` call with two `prefetch` legs (dense cosine + BM25 text model) and `fusion: "rrf"`. AST-aware chunking is also verified: `indexer.ts` dispatches 18+ language grammars via `@ast-grep/napi` to extract function/class-level declaration boundaries before falling back to line-based chunking for unsupported languages.

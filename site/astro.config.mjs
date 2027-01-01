@@ -1,42 +1,20 @@
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
+// Rendered by pantheon-scaffold (options.astroSite), the same in every repository. Its values are in site.json; `pantheon-scaffold site
+// prepare` turns them into prepared/site.json, with the address, the menu and the title filled in.
+import { readFileSync } from "node:fs";
+import starlight from "@astrojs/starlight";
+import { defineConfig, passthroughImageService } from "astro/config";
+import links from "starlight-links-validator";
+import { redirects } from "./redirects.mjs";
+
+const prepared = new URL("./prepared/site.json", import.meta.url);
+const { starlight: settings, ...site } = JSON.parse(
+	readFileSync(prepared, "utf8"),
+);
 
 export default defineConfig({
-  site: 'https://pantheon-org.github.io',
-  base: '/agentic-context',
-  integrations: [
-    starlight({
-      title: 'Agentic Context Research',
-      description: 'Research survey on context management in agentic LLM systems.',
-      social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/pantheon-org/agentic-context' },
-      ],
-      customCss: ['./src/styles/custom.css'],
-      components: {
-        PageTitle: './src/components/DocHeader.astro',
-      },
-      sidebar: [
-        {
-          label: 'Synthesis',
-          link: '/synthesis',
-        },
-        {
-          label: 'Triage Log',
-          link: '/triage-log',
-        },
-        {
-          label: 'Analyses',
-          autogenerate: { directory: 'analysis' },
-        },
-        {
-          label: 'Benchmarks',
-          autogenerate: { directory: 'benchmarks' },
-        },
-        {
-          label: 'References',
-          autogenerate: { directory: 'references' },
-        },
-      ],
-    }),
-  ],
+	...site,
+	trailingSlash: "always",
+	redirects,
+	image: { service: passthroughImageService() },
+	integrations: [starlight({ ...settings, plugins: [links()] })],
 });

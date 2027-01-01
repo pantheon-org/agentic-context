@@ -19,8 +19,6 @@ updated: null
 
 # ANALYSIS: sdl-mcp
 
----
-
 ## Summary
 
 SDL-MCP is a TypeScript/Node.js MCP server that indexes a codebase into **LadybugDB** (built on [Kuzu](https://kuzudb.com/), an open-source embedded property graph database) and exposes 38 tool surfaces to coding agents. Its two structurally interesting ideas are the **Symbol Card** (a compact ~100-token metadata record per symbol, replacing direct file reads) and the **Iris Gate Ladder** (a five-rung escalation policy with partial protocol enforcement — the top rung is actively gated in source, workflow mode validates all rung transitions). A **Tool Gateway** consolidates 27 legacy flat action tools into 4 namespace-scoped gateway schemas for `tools/list`.
